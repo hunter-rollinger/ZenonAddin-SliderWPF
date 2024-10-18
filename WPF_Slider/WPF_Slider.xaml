@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="WPF_Slider.WPF_Slider"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WPF_Slider"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="SliderTemplate"  TargetType="{x:Type Slider}">
+            <Track x:Name="PART_Track">
+                <Track.Thumb>
+                    <Thumb Tag="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <Grid Margin="0,1,0,1">
+                                        <Border Background="#FBF7F7" Height="40" Width="40" VerticalAlignment="Center" CornerRadius="4,4,4,4"/>
+                                        <TextBlock Name="thumbBlock" Foreground="#333333" VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                                   FontFamily="Roboto Condensed Bold" FontSize="20px"/>
+                                    </Grid>
+                                    <Border BorderThickness="0.2 0 0.2 0.2" BorderBrush="#979797"/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                </Track.Thumb>
+            </Track>
+        </ControlTemplate>
+    </UserControl.Resources>
+    <Grid MaxHeight="42" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Row="0" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#979797"
+                CornerRadius="10,10,10,10" MaxHeight="42"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="0.5*"/>
+            </Grid.ColumnDefinitions>
+            <Line Grid.Column="0" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="1" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="2" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="3" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="4" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="5" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="6" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="7" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="8" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="9" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+            <Line Grid.Column="10" VerticalAlignment="Stretch" Stroke="#D5D5D5" StrokeThickness="1" HorizontalAlignment="Right" Y1="0" Y2="100"/>
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#979797" Text="0" FontSize="18px" TextAlignment="Center" Foreground="#FFFFFF" FontFamily="Roboto Condensed Bold"/>
+            <TextBlock Grid.Column="12" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Background="#979797" Text="100" FontSize="18px" TextAlignment="Center" Foreground="#FFFFFF" FontFamily="Roboto Condensed Bold"/>
+        </Grid>
+
+        <Slider Name="sliderControl" Grid.Row="0" Grid.Column="0" Minimum="0" Maximum="100" Template="{StaticResource SliderTemplate}"
+                IsMoveToPointEnabled="True"/>
+    </Grid>
+</UserControl>
